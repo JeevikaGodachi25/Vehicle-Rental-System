@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeloceDrive — Vehicle Rental System</title>
+    <meta name="description" content="Find your perfect ride and drive your way. Search verified cars, SUVs, EVs, luxury sedans, bikes, and scooters with instant availability and transparent pricing." />
+    <meta property="og:title" content="VeloceDrive — Vehicle Rental System" />
+    <meta property="og:description" content="Find your perfect ride and drive your way. Instant availability, transparent INR pricing, and AI concierge assistance." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/index.html" class="brand-wordmark">VeloceDrive</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link active">Home</a>
+          <a href="/vehicles.html" class="nav-link">Explore Vehicles</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#about-us" class="nav-link">About Us</a>
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <div id="header-auth-zone" style="display:flex;align-items:center;gap:10px;">
+            <a href="/login.html" class="btn btn-ghost btn-sm desktop-auth">Sign In</a>
+            <a href="/signup.html" class="btn btn-primary btn-sm desktop-auth">Sign Up</a>
+          </div>
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="brand-wordmark">VeloceDrive</span>
+          <button type="button" id="mobile-menu-close" class="btn btn-ghost btn-sm" aria-label="Close menu">Close</button>
+        </div>
+        <nav style="display:flex;flex-direction:column;gap:12px;">
+          <a href="/index.html" class="nav-link active">Home</a>
+          <a href="/vehicles.html" class="nav-link">Explore Vehicles</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#about-us" class="nav-link">About Us</a>
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div id="mobile-auth-zone" style="margin-top:auto;"></div>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero">
+        <img
+          src="/src/assets/images/hero_automotive_fleet_1796876460473.jpg"
+          alt="Luxury grand tourer sedan parked inside a glass and concrete terminal"
+          class="hero-bg"
+          referrerPolicy="no-referrer"
+        />
+        <div class="hero-scrim"></div>
+        <div class="container hero-content">
+          <div class="hero-kicker">India's Commercial Fleet &amp; Self-Drive Platform</div>
+          <h1 class="hero-title">Find Your Perfect Ride. Drive Your Way.</h1>
+          <p class="hero-desc">
+            Search live vehicle availability across city hubs and airport terminals. From nimble economy hatchbacks and long-range EVs to chauffeur-ready luxury sedans and touring motorcycles—every booking includes transparent INR pricing and zero double-booking guarantees.
+          </p>
+          <div class="hero-actions">
+            <a href="/vehicles.html" class="btn btn-primary">Explore Live Fleet</a>
+            <a href="#how-it-works" class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.28);">How It Works</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-dock" aria-label="Vehicle availability search">
+        <div class="container">
+          <form id="home-search-form" class="search-panel">
+            <div class="search-grid">
+              <div class="form-group">
+                <label class="form-label" for="search-location">Pickup Location</label>
+                <select id="search-location" name="pickup_location" class="form-control" required>
+                  <option value="Bengaluru — Kempegowda Airport Terminal">Bengaluru — Airport Terminal</option>
+                  <option value="Bengaluru — Indiranagar Hub">Bengaluru — Indiranagar Hub</option>
+                  <option value="Mumbai — Bandra Kurla Complex">Mumbai — BKC Hub</option>
+                  <option value="Delhi NCR — Aerocity Terminal 3">Delhi NCR — Aerocity T3</option>
+                  <option value="Hyderabad — HITEC City Hub">Hyderabad — HITEC City</option>
+                  <option value="Pune — Koregaon Park">Pune — Koregaon Park</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="search-pickup-date">Pickup Date</label>
+                <input id="search-pickup-date" name="pickup_date" type="date" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="search-pickup-time">Pickup Time</label>
+                <input id="search-pickup-time" name="pickup_time" type="time" class="form-control" value="10:00" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="search-return-date">Return Date</label>
+                <input id="search-return-date" name="return_date" type="date" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="search-return-time">Return Time</label>
+                <input id="search-return-time" name="return_time" type="time" class="form-control" value="10:00" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="search-category">Vehicle Category</label>
+                <select id="search-category" name="category" class="form-control">
+                  <option value="All">All Categories</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="height:44px;">Search Rides</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Curated Fleet</div>
+              <h2 class="section-title">Featured Vehicles Ready for Pickup</h2>
+              <p class="section-subtitle">Maintained to OEM inspection checklists with transparent daily rates and refundable deposits.</p>
+            </div>
+            <a href="/vehicles.html" class="btn btn-outline btn-sm">View Full Fleet</a>
+          </div>
+          <div id="featured-vehicles-grid" class="vehicles-grid">
+            <div class="skeleton" style="height:340px;"></div>
+            <div class="skeleton" style="height:340px;"></div>
+            <div class="skeleton" style="height:340px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Fleet Classes</div>
+              <h2 class="section-title">Popular Vehicle Categories</h2>
+              <p class="section-subtitle">Choose from seven specialized vehicle classes tailored for city errands, intercity tours, or executive travel.</p>
+            </div>
+          </div>
+          <div id="home-categories-grid" class="categories-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="about-us">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Why Choose VeloceDrive</div>
+              <h2 class="section-title">Engineered for Predictable, Frictionless Mobility</h2>
+              <p class="section-subtitle">Built as a direct commercial rental network across major Indian cities—zero hidden surcharges and verified inventory locks.</p>
+            </div>
+          </div>
+          <div class="benefits-grid">
+            <div class="benefit-card">
+              <div class="benefit-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3 style="font-size:18px;margin-bottom:8px;">Atomic Double-Booking Protection</h3>
+              <p style="margin:0;color:var(--text-muted);font-size:14px;">Every reservation validates real-time date availability inside a database transaction so your reserved vehicle is waiting at pickup.</p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <h3 style="font-size:18px;margin-bottom:8px;">Itemized INR Price Breakdown</h3>
+              <p style="margin:0;color:var(--text-muted);font-size:14px;">See your exact daily rate, optional add-ons, 18% GST, and separate refundable security deposit before you confirm.</p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <h3 style="font-size:18px;margin-bottom:8px;">AI Trip Concierge &amp; Smart Search</h3>
+              <p style="margin:0;color:var(--text-muted);font-size:14px;">Search in plain English or answer 5 quick trip questions to match with genuinely available vehicles under your budget.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Simple Workflow</div>
+              <h2 class="section-title">How It Works</h2>
+              <p class="section-subtitle">Go from date search to confirmed booking reference in four straightforward steps.</p>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-num">01. Search Dates</div>
+              <h3 class="step-title">Choose Location &amp; Window</h3>
+              <p class="step-desc">Enter your pickup terminal, dates, and times to view only vehicles genuinely free during your trip.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-num">02. Compare Fleet</div>
+              <h3 class="step-title">Inspect Specs &amp; Rate</h3>
+              <p class="step-desc">Filter by category, transmission, fuel type, and seats, or use our AI Vehicle Assistant for tailored picks.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-num">03. Confirm Details</div>
+              <h3 class="step-title">Verify Driver &amp; Breakdown</h3>
+              <p class="step-desc">Add optional GPS, damage waiver, or chauffeur services and review the transparent INR fare breakdown.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-num">04. Drive Away</div>
+              <h3 class="step-title">Instant Reference &amp; Pickup</h3>
+              <p class="step-desc">Receive your unique VD booking reference, manage trips in My Bookings, and pick up with your Driving License.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Verified Drivers</div>
+              <h2 class="section-title">What Customers Say</h2>
+            </div>
+          </div>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"Booked a Toyota Fortuner Legender from Kempegowda Terminal for a 4-day Coorg family trip. The itemized deposit breakdown matched the invoice to the rupee, and pickup took under eight minutes."</p>
+              <div>
+                <div class="testimonial-author">Rohan Deshmukh</div>
+                <div class="testimonial-role">Operations Lead, Bengaluru</div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"I typed 'automatic EV under ₹3,000 for 5 people' into Smart Search and immediately got matched with a Tata Nexon EV. Charging cable and clean cabin made my Mumbai-Pune workweek effortless."</p>
+              <div>
+                <div class="testimonial-author">Ananya Kulkarni</div>
+                <div class="testimonial-role">Product Consultant, Pune</div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"Needed to reschedule a confirmed Honda City reservation 36 hours before travel. Cancelling in My Bookings released the slot immediately and my deposit refund cleared in three days."</p>
+              <div>
+                <div class="testimonial-author">Vikramaditya Nair</div>
+                <div class="testimonial-role">Architect, Hyderabad</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="faq">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Policies &amp; Support</div>
+              <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger">
+                <span>What documents are required at vehicle pickup?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-panel">You must present a valid original Driving License (matching the vehicle class) and a government-issued photo ID such as Aadhaar Card or Passport.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger">
+                <span>How does the refundable security deposit work?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-panel">Every booking itemizes the security deposit separately from rental charges and 18% GST. Upon vehicle return inspection, the full deposit is refunded within 3–5 business days.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger">
+                <span>Can I cancel or modify my reservation?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-panel">Pending bookings can be cancelled anytime from My Bookings. Confirmed reservations can be cancelled without penalty at least 24 hours before the scheduled pickup time.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger">
+                <span>How does VeloceDrive prevent double bookings?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-panel">Availability is re-verified inside a locked server transaction at the exact moment of confirmation so overlapping reservations on the same vehicle are blocked automatically.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">VeloceDrive</div>
+            <p style="margin:0;font-size:14px;color:#94a3b8;max-width:34ch;">
+              Commercial multi-category vehicle rentals across Bengaluru, Mumbai, Delhi NCR, Hyderabad, and Pune.
+            </p>
+          </div>
+          <div>
+            <div class="footer-heading">Platform</div>
+            <ul class="footer-links">
+              <li><a href="/vehicles.html">Explore Vehicles</a></li>
+              <li><a href="/my-bookings.html">My Bookings</a></li>
+              <li><a href="/wishlist.html">Saved Wishlist</a></li>
+              <li><a href="/admin/dashboard.html">Admin Portal</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-heading">Company</div>
+            <ul class="footer-links">
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#about-us">About Us</a></li>
+              <li><a href="#faq">Rental Policies</a></li>
+              <li><a href="/contact.html">Contact Support</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-heading">24/7 Fleet Desk</div>
+            <ul class="footer-links">
+              <li>1800-102-8356 (Toll Free)</li>
+              <li>concierge@velocedrive.in</li>
+              <li>Terminal 1 &amp; Indiranagar, Bengaluru</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 VeloceDrive Mobility Pvt. Ltd. All rights reserved.</span>
+          <span>Transparent INR Pricing · Verified Fleet</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+    <script type="module" src="/js/search.js"></script>
+    <script type="module" src="/js/vehicles.js"></script>
+    <script type="module" src="/js/chatbot.js"></script>
+  </body>
+</html>

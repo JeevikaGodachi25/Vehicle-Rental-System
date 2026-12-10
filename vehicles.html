@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Vehicles — VeloceDrive</title>
+    <meta name="description" content="Search, filter, and compare available Economy Cars, Sedans, SUVs, Luxury Cars, Electric Vehicles, Bikes, and Scooters." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/index.html" class="brand-wordmark">VeloceDrive</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/vehicles.html" class="nav-link active">Explore Vehicles</a>
+          <a href="/index.html#how-it-works" class="nav-link">How It Works</a>
+          <a href="/index.html#about-us" class="nav-link">About Us</a>
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <div id="header-auth-zone" style="display:flex;align-items:center;gap:10px;">
+            <a href="/login.html" class="btn btn-ghost btn-sm desktop-auth">Sign In</a>
+            <a href="/signup.html" class="btn btn-primary btn-sm desktop-auth">Sign Up</a>
+          </div>
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="brand-wordmark">VeloceDrive</span>
+          <button type="button" id="mobile-menu-close" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <nav style="display:flex;flex-direction:column;gap:12px;">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/vehicles.html" class="nav-link active">Explore Vehicles</a>
+          <a href="/my-bookings.html" class="nav-link">My Bookings</a>
+          <a href="/wishlist.html" class="nav-link">Wishlist</a>
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div id="mobile-auth-zone" style="margin-top:auto;"></div>
+      </div>
+    </div>
+
+    <div class="page-banner">
+      <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+        <div>
+          <h1>Explore Available Vehicles</h1>
+          <p>Filter live inventory by category, rental dates, budget, fuel type, transmission, and seating capacity.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="open-ai-recommender">AI Vehicle Assistant</button>
+      </div>
+    </div>
+
+    <main class="section" style="padding-top:32px;">
+      <div class="container">
+        <form id="smart-search-form" class="smart-search-bar">
+          <div style="flex:1;">
+            <label for="smart-search-input" class="sr-only">Smart natural language search</label>
+            <input
+              id="smart-search-input"
+              type="text"
+              class="form-control"
+              placeholder='Try Smart Search: "Find an automatic SUV under ₹3000 per day for 5 people"'
+            />
+          </div>
+          <button type="submit" class="btn btn-navy">Smart Search</button>
+        </form>
+        <div id="smart-search-feedback" style="font-size:13px;color:var(--blue);font-weight:500;margin:-14px 0 20px;"></div>
+
+        <div class="catalog-layout">
+          <aside class="filters-sidebar">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 style="font-size:17px;">Filter Fleet</h2>
+              <button type="button" id="reset-filters-btn" class="btn btn-ghost btn-sm" style="padding:4px 8px;min-height:auto;">Reset</button>
+            </div>
+            <form id="catalog-filters-form" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="filter-q">Keyword</label>
+                <input id="filter-q" type="text" class="form-control" placeholder="Model, brand..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="filter-category">Category</label>
+                <select id="filter-category" class="form-control">
+                  <option value="All">All Categories</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="filter-pickup-date">Pickup Date</label>
+                <input id="filter-pickup-date" type="date" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="filter-return-date">Return Date</label>
+                <input id="filter-return-date" type="date" class="form-control" />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="form-group">
+                  <label class="form-label" for="filter-min-price">Min ₹/day</label>
+                  <input id="filter-min-price" type="number" min="0" class="form-control" placeholder="300" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="filter-max-price">Max ₹/day</label>
+                  <input id="filter-max-price" type="number" min="0" class="form-control" placeholder="15000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="filter-fuel">Fuel Type</label>
+                <select id="filter-fuel" class="form-control">
+                  <option value="All">All Fuels</option>
+                  <option value="Petrol">Petrol</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Electric">Electric</option>
+                  <option value="Hybrid">Hybrid</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="filter-transmission">Transmission</label>
+                <select id="filter-transmission" class="form-control">
+                  <option value="All">Any Transmission</option>
+                  <option value="Automatic">Automatic</option>
+                  <option value="Manual">Manual</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="filter-seats">Minimum Seats</label>
+                <select id="filter-seats" class="form-control">
+                  <option value="">Any Capacity</option>
+                  <option value="2">2+ Seats</option>
+                  <option value="4">4+ Seats</option>
+                  <option value="5">5+ Seats</option>
+                  <option value="7">7+ Seats</option>
+                </select>
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;">
+                <input id="filter-available" type="checkbox" checked />
+                <span>Show available vehicles only</span>
+              </label>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Apply Filters</button>
+            </form>
+          </aside>
+
+          <div>
+            <div class="catalog-toolbar">
+              <div id="catalog-count" style="font-size:14px;font-weight:600;color:var(--navy);">Loading fleet...</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <label for="catalog-sort" style="font-size:13px;color:var(--text-muted);">Sort by</label>
+                <select id="catalog-sort" class="form-control" style="min-height:38px;width:auto;">
+                  <option value="popular">Most Popular</option>
+                  <option value="price_asc">Price: Low to High</option>
+                  <option value="price_desc">Price: High to Low</option>
+                  <option value="newest">Newest Arrivals</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="catalog-vehicles-grid" class="catalog-grid"></div>
+
+            <div style="text-align:center;margin-top:28px;">
+              <button type="button" id="load-more-btn" class="btn btn-outline" style="display:none;">Load More Vehicles</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- AI Vehicle Recommendation Assistant Modal -->
+    <div class="modal-backdrop" id="ai-recommender-modal">
+      <div class="modal-box" role="dialog" aria-modal="true" style="max-width:620px;">
+        <div class="modal-head">
+          <div>
+            <h2 style="font-size:20px;">AI Vehicle Recommendation Assistant</h2>
+            <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Matches your trip needs strictly against live available inventory.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="close-ai-recommender">Close</button>
+        </div>
+        <form id="ai-recommender-form" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
+          <div class="form-group">
+            <label class="form-label">Daily Budget (₹ INR)</label>
+            <input name="budget" type="number" class="form-control" value="3000" min="300" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Number of Passengers</label>
+            <input name="passengers" type="number" class="form-control" value="4" min="1" max="9" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Vehicle Type</label>
+            <select id="ai-rec-category" name="category" class="form-control">
+              <option value="Any">Any Vehicle Type</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Primary Purpose</label>
+            <select name="purpose" class="form-control">
+              <option value="City Commute">City Commute</option>
+              <option value="Family Road Trip">Family Road Trip</option>
+              <option value="Business Travel">Business Travel</option>
+              <option value="Weekend Adventure">Weekend Adventure</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Preferred Fuel Type</label>
+            <select name="fuelType" class="form-control">
+              <option value="Any">Any Fuel Type</option>
+              <option value="Electric">Electric</option>
+              <option value="Petrol">Petrol</option>
+              <option value="Diesel">Diesel</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="grid-column:1/-1;">Get Recommendations</button>
+        </form>
+        <div id="ai-recommender-results"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+    <script type="module" src="/js/vehicles.js"></script>
+    <script type="module" src="/js/chatbot.js"></script>
+  </body>
+</html>

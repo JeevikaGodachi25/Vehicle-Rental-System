@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Overview — VeloceDrive</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body>
+    <div id="admin-auth-gate" class="auth-shell" style="display:none;"></div>
+
+    <div id="admin-app-shell" class="admin-layout" style="display:none;">
+      <aside class="admin-sidebar">
+        <a href="/index.html" class="admin-brand">VeloceDrive Admin</a>
+        <nav class="admin-nav">
+          <a href="/admin/dashboard.html" class="admin-nav-link active">Overview &amp; Analytics</a>
+          <a href="/admin/vehicles.html" class="admin-nav-link">Vehicle Fleet</a>
+          <a href="/admin/bookings.html" class="admin-nav-link">Reservations</a>
+          <a href="/admin/customers.html" class="admin-nav-link">Customers</a>
+        </nav>
+        <div class="admin-sidebar-footer">
+          <div style="font-size:12px;color:#94a3b8;">Signed in as</div>
+          <div id="admin-user-name" style="font-weight:600;color:#fff;font-size:14px;">Administrator</div>
+          <a href="/index.html" class="admin-nav-link">View Public Site</a>
+          <button type="button" id="admin-logout-btn" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.22);background:transparent;">Sign Out</button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <h1 style="font-size:20px;">Operations Overview</h1>
+            <div style="font-size:13px;color:var(--text-muted);">Real-time fleet, reservation, and revenue metrics</div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <a href="/admin/vehicles.html" class="btn btn-primary btn-sm">Manage Vehicles</a>
+            <a href="/admin/bookings.html" class="btn btn-outline btn-sm">Review Bookings</a>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <section id="admin-dashboard-kpis" class="kpi-grid"></section>
+
+          <section class="admin-grid-2">
+            <div class="panel-card">
+              <h2 style="font-size:17px;margin-bottom:16px;">Vehicle Category Distribution</h2>
+              <div id="category-distribution-chart" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </div>
+            <div class="panel-card">
+              <h2 style="font-size:17px;margin-bottom:16px;">Most Frequently Rented Vehicles</h2>
+              <div id="top-vehicles-list"></div>
+            </div>
+          </section>
+
+          <section class="data-table-wrap">
+            <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+              <div>
+                <h2 style="font-size:17px;">Live Reservations &amp; Availability Manager</h2>
+                <div style="font-size:12.5px;color:var(--text-muted);">View, edit dates or vehicles with real-time availability checks, confirm, complete, or cancel reservations</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <input id="admin-booking-search" type="text" class="form-control" placeholder="Search ref, customer, vehicle..." style="width:220px;" />
+                <select id="admin-booking-status" class="form-control" style="width:150px;">
+                  <option value="All">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <button type="button" id="admin-booking-filter-btn" class="btn btn-primary btn-sm">Search</button>
+                <button type="button" id="admin-booking-refresh-btn" class="btn btn-outline btn-sm">Refresh</button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Customer</th>
+                  <th>Vehicle</th>
+                  <th>Rental Window</th>
+                  <th>Total Payable</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-tbody"></tbody>
+            </table>
+          </section>
+
+          <section class="data-table-wrap">
+            <div style="padding:16px 20px;border-bottom:1px solid var(--border);">
+              <h2 style="font-size:17px;">Recent Daily Booking Trends</h2>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Bookings Created</th>
+                  <th>Rental Revenue (Excl. Deposit)</th>
+                </tr>
+              </thead>
+              <tbody id="booking-trends-tbody"></tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- View Booking Details Modal -->
+    <div class="modal-backdrop" id="admin-booking-view-modal">
+      <div class="modal-box" role="dialog" aria-modal="true" style="max-width:600px;">
+        <div class="modal-head">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--blue);">RESERVATION DETAILS</div>
+            <h2 id="view-booking-ref" class="mono" style="font-size:20px;">VD-0000</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="close-booking-view-modal">Close</button>
+        </div>
+        <div id="view-booking-body"></div>
+      </div>
+    </div>
+
+    <!-- Edit Reservation Modal -->
+    <div class="modal-backdrop" id="admin-booking-edit-modal">
+      <div class="modal-box" role="dialog" aria-modal="true" style="max-width:660px;">
+        <div class="modal-head">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--blue);">EDIT RESERVATION</div>
+            <h2 id="edit-booking-ref" class="mono" style="font-size:20px;">VD-0000</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="close-booking-edit-modal">Close</button>
+        </div>
+        <form id="admin-booking-edit-form" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <input type="hidden" name="booking_id" />
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Assigned Vehicle</label>
+            <select name="vehicle_id" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pickup Location</label>
+            <input name="pickup_location" type="text" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Return Location</label>
+            <input name="return_location" type="text" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pickup Date</label>
+            <input name="pickup_date" type="date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pickup Time</label>
+            <input name="pickup_time" type="time" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Return Date</label>
+            <input name="return_date" type="date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Return Time</label>
+            <input name="return_time" type="time" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Customer Name</label>
+            <input name="customer_name" type="text" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Customer Phone</label>
+            <input name="customer_phone" type="text" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Driver License Number</label>
+            <input name="customer_license" type="text" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Booking Status</label>
+            <select name="booking_status" class="form-control" required>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div id="edit-availability-status" style="grid-column:1/-1;padding:12px 14px;border-radius:var(--radius-sm);font-size:13px;border:1px solid var(--border);background:var(--surface-muted);color:var(--text-muted);">
+            Checking live vehicle availability...
+          </div>
+          <div id="edit-price-preview" style="grid-column:1/-1;padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);font-size:13px;"></div>
+          <div id="edit-booking-error" class="form-error" style="grid-column:1/-1;"></div>
+          <div style="grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px;margin-top:4px;">
+            <button type="button" class="btn btn-outline" id="cancel-booking-edit-btn">Cancel</button>
+            <button type="submit" id="save-booking-edit-btn" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

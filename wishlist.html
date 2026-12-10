@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saved Wishlist — VeloceDrive</title>
+    <meta name="description" content="Compare and book vehicles saved to your VeloceDrive wishlist." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/index.html" class="brand-wordmark">VeloceDrive</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/vehicles.html" class="nav-link">Explore Vehicles</a>
+          <a href="/my-bookings.html" class="nav-link">My Bookings</a>
+          <a href="/wishlist.html" class="nav-link active">Wishlist</a>
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <div id="header-auth-zone" style="display:flex;align-items:center;gap:10px;"></div>
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="brand-wordmark">VeloceDrive</span>
+          <button type="button" id="mobile-menu-close" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <nav style="display:flex;flex-direction:column;gap:12px;">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/vehicles.html" class="nav-link">Explore Vehicles</a>
+          <a href="/my-bookings.html" class="nav-link">My Bookings</a>
+          <a href="/wishlist.html" class="nav-link active">Wishlist</a>
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div id="mobile-auth-zone" style="margin-top:auto;"></div>
+      </div>
+    </div>
+
+    <div class="page-banner">
+      <div class="container">
+        <h1>Saved Vehicles</h1>
+        <p>Vehicles you bookmarked for quick comparison and upcoming reservations.</p>
+      </div>
+    </div>
+
+    <main class="section" style="padding-top:32px;">
+      <div class="container">
+        <div id="wishlist-grid" class="vehicles-grid"></div>
+      </div>
+    </main>
+
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+    <script type="module" src="/js/wishlist.js"></script>
+    <script type="module" src="/js/chatbot.js"></script>
+  </body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fleet Management — VeloceDrive Admin</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body>
+    <div id="admin-auth-gate" class="auth-shell" style="display:none;"></div>
+
+    <div id="admin-app-shell" class="admin-layout" style="display:none;">
+      <aside class="admin-sidebar">
+        <a href="/index.html" class="admin-brand">VeloceDrive Admin</a>
+        <nav class="admin-nav">
+          <a href="/admin/dashboard.html" class="admin-nav-link">Overview &amp; Analytics</a>
+          <a href="/admin/vehicles.html" class="admin-nav-link active">Vehicle Fleet</a>
+          <a href="/admin/bookings.html" class="admin-nav-link">Reservations</a>
+          <a href="/admin/customers.html" class="admin-nav-link">Customers</a>
+        </nav>
+        <div class="admin-sidebar-footer">
+          <div style="font-size:12px;color:#94a3b8;">Signed in as</div>
+          <div id="admin-user-name" style="font-weight:600;color:#fff;font-size:14px;">Administrator</div>
+          <a href="/index.html" class="admin-nav-link">View Public Site</a>
+          <button type="button" id="admin-logout-btn" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.22);background:transparent;">Sign Out</button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <h1 style="font-size:20px;">Vehicle Inventory &amp; Categories</h1>
+            <div style="font-size:13px;color:var(--text-muted);">Add vehicles, upload images, adjust daily INR rates, and manage categories</div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="btn btn-outline btn-sm" id="open-add-category">Add Category</button>
+            <button type="button" class="btn btn-primary btn-sm" id="open-add-vehicle">Add Vehicle</button>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Vehicle</th>
+                  <th>Category</th>
+                  <th>Specs</th>
+                  <th>Daily Rate</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-vehicles-tbody"></tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add / Edit Vehicle Modal -->
+    <div class="modal-backdrop" id="vehicle-modal">
+      <div class="modal-box" role="dialog" aria-modal="true" style="max-width:620px;">
+        <div class="modal-head">
+          <h2 id="vehicle-modal-title" style="font-size:20px;">Add New Vehicle</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="close-vehicle-modal">Close</button>
+        </div>
+        <form id="vehicle-form" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <input type="hidden" name="vehicle_id" />
+          <div class="form-group">
+            <label class="form-label">Vehicle Name</label>
+            <input name="name" type="text" class="form-control" required placeholder="Hyundai Creta SX" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Brand</label>
+            <input name="brand" type="text" class="form-control" required placeholder="Hyundai" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Model</label>
+            <input name="model" type="text" class="form-control" required placeholder="Creta SX(O) IVT" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Daily Price (₹ INR)</label>
+            <input name="daily_price" type="number" class="form-control" min="100" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Security Deposit (₹ INR)</label>
+            <input name="security_deposit" type="number" class="form-control" min="0" value="3000" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fuel Type</label>
+            <select name="fuel_type" class="form-control">
+              <option value="Petrol">Petrol</option>
+              <option value="Diesel">Diesel</option>
+              <option value="Electric">Electric</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="CNG">CNG</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Transmission</label>
+            <select name="transmission" class="form-control">
+              <option value="Automatic">Automatic</option>
+              <option value="Manual">Manual</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Seating Capacity</label>
+            <input name="seating_capacity" type="number" class="form-control" min="1" max="12" value="5" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mileage / Range</label>
+            <input name="mileage" type="text" class="form-control" placeholder="18.5 km/l" />
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Upload Vehicle Photo (JPEG/PNG/WebP)</label>
+            <input id="vehicle-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" style="padding:8px;" />
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Image URL</label>
+            <input name="image_url" type="text" class="form-control" placeholder="/src/assets/images/vehicle_flagship_suv_1796876461595.jpg" />
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Features (comma separated)</label>
+            <input name="features" type="text" class="form-control" placeholder="Sunroof, Apple CarPlay, Cruise Control" />
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="grid-column:1/-1;">Save Vehicle</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div class="modal-backdrop" id="category-modal">
+      <div class="modal-box" role="dialog" aria-modal="true" style="max-width:440px;">
+        <div class="modal-head">
+          <h2 style="font-size:18px;">Add Vehicle Category</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="close-category-modal">Close</button>
+        </div>
+        <form id="category-form" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="form-group">
+            <label class="form-label">Category Name</label>
+            <input name="name" type="text" class="form-control" placeholder="Campervans" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" placeholder="Short description for customers..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Create Category</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

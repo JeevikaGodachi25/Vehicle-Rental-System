@@ -1,0 +1,8 @@
+{
+  "name": "VeloceDrive — Vehicle Rental System",
+  "description": "Premium multi-category vehicle rental booking platform with real-time availability, secure reservations, AI vehicle concierge, and fleet administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

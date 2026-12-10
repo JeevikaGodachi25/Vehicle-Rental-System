@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customers — VeloceDrive Admin</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body>
+    <div id="admin-auth-gate" class="auth-shell" style="display:none;"></div>
+
+    <div id="admin-app-shell" class="admin-layout" style="display:none;">
+      <aside class="admin-sidebar">
+        <a href="/index.html" class="admin-brand">VeloceDrive Admin</a>
+        <nav class="admin-nav">
+          <a href="/admin/dashboard.html" class="admin-nav-link">Overview &amp; Analytics</a>
+          <a href="/admin/vehicles.html" class="admin-nav-link">Vehicle Fleet</a>
+          <a href="/admin/bookings.html" class="admin-nav-link">Reservations</a>
+          <a href="/admin/customers.html" class="admin-nav-link active">Customers</a>
+        </nav>
+        <div class="admin-sidebar-footer">
+          <div style="font-size:12px;color:#94a3b8;">Signed in as</div>
+          <div id="admin-user-name" style="font-weight:600;color:#fff;font-size:14px;">Administrator</div>
+          <a href="/index.html" class="admin-nav-link">View Public Site</a>
+          <button type="button" id="admin-logout-btn" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.22);background:transparent;">Sign Out</button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <h1 style="font-size:20px;">Registered Customers</h1>
+            <div style="font-size:13px;color:var(--text-muted);">Inspect customer accounts and lifetime rental history</div>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Bookings</th>
+                  <th>Rental Spend</th>
+                  <th>History</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-tbody"></tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="customer-history-modal">
+      <div class="modal-box" role="dialog" aria-modal="true" style="max-width:520px;">
+        <div class="modal-head">
+          <h2 style="font-size:18px;">Customer Booking History</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="close-customer-history">Close</button>
+        </div>
+        <div id="customer-history-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

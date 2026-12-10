@@ -1,0 +1,154 @@
+/* ============================================================================
+   Responsive Breakpoints (Desktop 1440px, Tablet <= 1024px, Mobile <= 768px)
+   ============================================================================ */
+
+@media (max-width: 1120px) {
+  .search-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .vehicles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .categories-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalog-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .details-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .nav-links,
+  .header-actions .desktop-auth {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .header-inner {
+    height: 60px;
+    gap: 16px;
+  }
+
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-sidebar {
+    position: static;
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero {
+    min-height: 460px;
+    padding: 40px 0 72px;
+  }
+
+  .search-dock {
+    margin-top: -36px;
+  }
+
+  .search-panel {
+    padding: 16px;
+  }
+
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .vehicles-grid,
+  .categories-grid,
+  .steps-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .smart-search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .specs-table {
+    grid-template-columns: 1fr;
+  }
+
+  .stepper-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vehicle-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vehicle-card-actions {
+    width: 100%;
+  }
+
+  .vehicle-card-actions .btn {
+    flex: 1;
+  }
+
+  .btn,
+  .form-control {
+    min-height: 44px;
+  }
+
+  .chatbot-fab {
+    right: 16px;
+    bottom: 16px;
+    height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .chatbot-panel {
+    right: 16px;
+    bottom: 70px;
+    width: calc(100vw - 32px);
+  }
+
+  .toast-stack {
+    left: 16px;
+    right: 16px;
+    bottom: 72px;
+    max-width: none;
+  }
+}
